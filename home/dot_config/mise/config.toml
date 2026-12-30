@@ -1,0 +1,7 @@
+[tools]
+gcloud = "latest"
+"github:googleworkspace/cli" = "latest"
+node = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+python = "latest"
+uv = "0.13.8"
