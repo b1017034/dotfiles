@@ -1,0 +1,20 @@
+# Windows 向け (Najm)。Mac の ghostty 設定に揃え、差分は Windows 専用のものだけ置く
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+
+font-size = 10
+
+window-save-state = always
+window-padding-x = 8
+window-padding-y = 4
+
+# 背景を 10% 透過する
+background-opacity = 0.9
+
+keybind = global:ctrl+i=toggle_quick_terminal
+
+quick-terminal-size = 100%
+quick-terminal-animation-duration = 0
+quick-terminal-autohide = false
+
+# 起動シェルは Windows Terminal の既定 (MSYS2 + zsh) に合わせる
+command = C:\msys64\msys2_shell.cmd -defterm -here -no-start -msys2 -use-full-path -shell zsh
