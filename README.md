@@ -23,6 +23,7 @@ sh bootstrap.sh --apply       # Windows: .\bootstrap.ps1 -Apply
     Windows は `%APPDATA%\herdr\` に配置される
   - `.chezmoitemplates/vscode-settings.json` / `vscode-keybindings.json` — VSCode 設定の本体。
     macOS は `~/Library/Application Support/Code/User/`、Windows は `%APPDATA%\Code\User\`
+  - `.chezmoitemplates/mozkey-keymap.tsv` — Mozkey のキー設定の本体 (Windows)。変更はサインインし直すと反映される
 - `main.go` / `internal/` — TUI
 
 ## 管理対象の追加
