@@ -251,9 +251,8 @@ Bind(InCtl, "*Left", "#^{Left}")
 Bind(InCtl, "*Right", "#^{Right}")
 Bind(InCtl, "*Up", "#{Tab}")
 
-; 日本語と英数の切替。漢字キーは Windows 自体も IME を切り替えて未確定の文字を確定してしまうので、
-; 素の F13 を送り、動作は Mozkey のキー設定 (mozkey-keymap.tsv) で決める
-Bind(InCtl, "*Space", "{F13}")
+; 日本語と英数の切替。漢字キーなら IME の種類によらず効く
+Bind(InCtl, "*Space", "{vk19}")
 
 
 ; ------------------------------------------------------------
