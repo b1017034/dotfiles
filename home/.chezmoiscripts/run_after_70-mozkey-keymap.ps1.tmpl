@@ -64,5 +64,5 @@ if ($old.Length -eq $new.Count -and $text.Contains($entry)) {
 
 Copy-Item $db "$db.bak" -Force
 [IO.File]::WriteAllBytes($db, $new.ToArray())
-Write-Host 'Mozkey のキー設定を更新しました。サインインし直すと反映されます'
+Write-Host 'Mozkey のキー設定を更新しました。mozc_server.exe を終了するか、サインインし直すと反映されます'
 {{ end -}}

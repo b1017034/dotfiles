@@ -39,7 +39,7 @@ Composition	F6	ConvertToHiragana
 Composition	F7	ConvertToFullKatakana
 Composition	F8	ConvertToHalfWidth
 Composition	F9	ConvertToFullAlphanumeric
-Composition	Hankaku/Zenkaku	ToggleAlphanumericMode
+Composition	Hankaku/Zenkaku	IMEOff
 Composition	Henkan	Convert
 Composition	Hiragana	CompositionModeHiragana
 Composition	Home	MoveCursorToBeginning
@@ -101,7 +101,7 @@ Conversion	F6	ConvertToHiragana
 Conversion	F7	ConvertToFullKatakana
 Conversion	F8	ConvertToHalfWidth
 Conversion	F9	ConvertToFullAlphanumeric
-Conversion	Hankaku/Zenkaku	ToggleAlphanumericMode
+Conversion	Hankaku/Zenkaku	IMEOff
 Conversion	Henkan	ConvertNext
 Conversion	Hiragana	CompositionModeHiragana
 Conversion	Home	SegmentFocusFirst
@@ -160,3 +160,6 @@ Suggestion	Down	PredictAndConvert
 Suggestion	Shift Enter	CommitFirstSuggestion
 ZenzConversion	Space	RevertZenzToMozc
 LiveConversion	Backspace	Backspace
+Precomposition	F13	CompositionModeHiragana|IMEOff
+Composition	F13	ToggleAlphanumericMode
+Conversion	F13	Cancel|ToggleAlphanumericMode
