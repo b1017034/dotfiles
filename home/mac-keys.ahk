@@ -251,6 +251,9 @@ Bind(InCtl, "*Left", "#^{Left}")
 Bind(InCtl, "*Right", "#^{Right}")
 Bind(InCtl, "*Up", "#{Tab}")
 
+; 日本語と英数の切替。漢字キーなら IME の種類によらず効く
+Bind(InCtl, "*Space", "{vk19}")
+
 
 ; ------------------------------------------------------------
 ;  Command + 矢印・削除・タブ
