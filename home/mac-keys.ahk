@@ -321,6 +321,44 @@ Bind(InPlainText, "*d", "{Del}")
 Bind(InPlainText, "*k", "+{End}{Del}")
 
 ; ------------------------------------------------------------
+;  herdr の prefix (Ctrl+A)
+;  日本語入力のままだと次のキーを IME に取られるので、オフにしてから送り、次のキーのあとで戻す。
+;  herdr の switch_ascii_input_source_in_prefix は、Windows では韓国語 IME にしか効かない
+; ------------------------------------------------------------
+imeBack := 0          ; IME を戻すウィンドウ。0 なら戻さない
+afterPrefix := InputHook("L0 I1")
+afterPrefix.KeyOpt("{All}", "EV")
+afterPrefix.KeyOpt("{LCtrl}{RCtrl}{LShift}{RShift}{LAlt}{RAlt}{LWin}{RWin}", "-E")
+afterPrefix.OnEnd := PrefixDone
+
+ImeIsOn(hwnd) {
+    ime := DllCall("imm32\ImmGetDefaultIMEWnd", "Ptr", hwnd, "Ptr")
+    ; WM_IME_CONTROL / IMC_GETOPENSTATUS。固まったアプリを待たないよう 100ms で諦める
+    ok := DllCall("SendMessageTimeoutW", "Ptr", ime, "UInt", 0x283, "Ptr", 5, "Ptr", 0, "UInt", 2, "UInt", 100, "Ptr*", &on := 0)
+    return ok && on
+}
+
+Prefix(*) {
+    global imeBack
+    hwnd := WinExist("A")
+    if ImeIsOn(hwnd)
+        imeBack := hwnd
+    Out("{vk1A}^a")   ; vk1A = IME オフ
+    if (imeBack && !afterPrefix.InProgress)
+        afterPrefix.Start()
+}
+
+PrefixDone(hook) {
+    global imeBack
+    hwnd := imeBack, imeBack := 0
+    ; 続けてキーを打つ画面 (resize / workspace / goto / settings / scrollback / help / lazygit) では戻さない
+    if (hook.EndReason != "EndKey" || InStr("rwgse/", hook.EndKey) || (hook.EndKey = "l" && Shift()))
+        return
+    SetTimer(() => WinActive("ahk_id " hwnd) && Out("{vk16}"), -80)   ; vk16 = IME オン。キーが届いてから送る
+}
+Bind((*) => InCtl() && IsTerm() && !Shift() && !Opt(), "*a", Prefix)
+
+; ------------------------------------------------------------
 ;  アンチチート入りのゲーム
 ;  AutoHotkey が動いていると弾かれるので、起動を見つけたら完全に終了し、
 ;  非表示の PowerShell にゲームの終了を待たせて起動し直す
