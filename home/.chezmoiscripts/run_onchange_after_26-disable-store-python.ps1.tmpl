@@ -1,0 +1,19 @@
+{{ if eq .chezmoi.os "windows" -}}
+# Microsoft Store の案内を開くだけの python.exe / python3.exe が mise の shims より PATH で先に来るので消す。
+# 「アプリ実行エイリアス」をオフにするのと同じ。
+$ErrorActionPreference = 'Stop'
+
+$apps = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps'
+# Store 版の Python 本体を入れていると、同じ名前で本物のエイリアスになる
+if (Test-Path "$apps\PythonSoftwareFoundation.Python*") {
+    Write-Host 'skip: Store 版の Python が入っています'
+    return
+}
+
+foreach ($name in 'python.exe', 'python3.exe') {
+    if (Get-ChildItem $apps -Filter $name -Force -ErrorAction SilentlyContinue) {
+        Write-Host "removing store alias: $name"
+        Remove-Item (Join-Path $apps $name) -Force
+    }
+}
+{{ end -}}
