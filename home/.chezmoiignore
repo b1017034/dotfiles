@@ -1,6 +1,7 @@
 {{ if ne .chezmoi.os "windows" }}
 AppData
 .config/powershell
+mac-keys.ahk
 {{- /* MSYS2 の非ログイン起動対策なので Windows 専用 */}}
 .zshenv
 {{ end }}

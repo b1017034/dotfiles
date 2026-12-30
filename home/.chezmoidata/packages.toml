@@ -81,6 +81,11 @@ description = "keyboard customizer"
 brew = "karabiner-elements"
 
 [[packages]]
+name = "autohotkey"
+description = "keyboard customizer (mac-keys.ahk)"
+winget = "AutoHotkey.AutoHotkey"
+
+[[packages]]
 name = "logitech-g-hub"
 description = "Logitech device manager"
 brew = "logitech-g-hub"

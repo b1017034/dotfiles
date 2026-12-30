@@ -1,0 +1,25 @@
+{{ if eq .chezmoi.os "windows" -}}
+# mac-keys.ahk をログイン時に起動する。中身が変わったときも走らせて読み込み直す。
+# hash: {{ include "mac-keys.ahk" | sha256sum }}
+$ErrorActionPreference = 'Stop'
+
+$exe = @(
+    "$env:LOCALAPPDATA\Programs\AutoHotkey\v2\AutoHotkey64.exe"
+    "$env:ProgramFiles\AutoHotkey\v2\AutoHotkey64.exe"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $exe) {
+    Write-Warning 'AutoHotkey v2 が見つかりません'
+    return
+}
+
+$script = Join-Path $env:USERPROFILE 'mac-keys.ahk'
+$lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keys.lnk'
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+$shortcut.TargetPath = $exe
+$shortcut.Arguments = "`"$script`""
+$shortcut.Save()
+
+# #SingleInstance Force なので、起動中のものは置き換わる
+Write-Host "starting: $script"
+Start-Process $exe -ArgumentList "`"$script`""
+{{ end -}}

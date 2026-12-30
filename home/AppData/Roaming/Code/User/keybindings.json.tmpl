@@ -1,1 +1,2 @@
-{{ template "vscode-keybindings.json" . }}
+{{- /* Windows では "cmd" が Win キーになる。mac-keys.ahk が Command を Ctrl に変えるので揃える */ -}}
+{{ includeTemplate "vscode-keybindings.json" . | replace "cmd" "ctrl" }}
